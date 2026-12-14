@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:6a14ece77c00a311b43289dd63ba7ae5aec70242374648fb9c32e629a1434f7d AS build
 ARG VERSION=0.1.0
 ARG REVISION=local
 ARG CREATED=unknown
@@ -28,7 +28,7 @@ RUN dotnet publish src/KeyWars/KeyWars.csproj -c Release -o /app/publish --no-re
     -p:IncludeSourceRevisionInInformationalVersion=false \
     -p:ContinuousIntegrationBuild=true
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:ec42ae2b180bd5ac1bb71d9aa746edacde13428a75ebc4d859917742a63edc30 AS runtime
 ARG VERSION=0.1.0
 ARG REVISION=local
 ARG CREATED=unknown
