@@ -1,16 +1,8 @@
 name: performance
 
 on:
+  # Required checks must be present on every PR; path filters make them stay absent.
   pull_request:
-    paths:
-      - ".github/workflows/performance.yml"
-      - "src/KeyWars/**"
-      - "tests/cluster/**"
-      - "tools/KeyWars.LoadTest/**"
-      - "compose.scale.yaml"
-      - "Dockerfile"
-      - "Directory.*.props"
-      - "Directory.*.targets"
   workflow_dispatch:
   schedule:
     - cron: "23 3 * * 1"
