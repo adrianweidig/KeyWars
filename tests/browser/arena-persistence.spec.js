@@ -118,6 +118,7 @@ test("Arena trennt Verbindungs-, Vorab- und Persistenzstatus barrierearm", async
   await expect(connection).toHaveText("Verbindung: aktiv");
   await expect(arenaInput).toBeEnabled();
   await expect(arenaInput).toBeFocused();
+  await expect(arenaInput).toHaveValue("Front");
   await expect(root).toHaveAttribute("data-persistence-state", "Running");
 
   const targetText = (await page.locator("[data-arena-target]").textContent()).trim();
@@ -129,4 +130,12 @@ test("Arena trennt Verbindungs-, Vorab- und Persistenzstatus barrierearm", async
   await expect(root).toHaveAttribute("data-connection-state", "disconnected");
   await expect(connection).toHaveText("Verbindung: getrennt");
   await expect(page.locator("[data-arena-leave]")).toBeDisabled();
+
+  await page.goto(`${roomUrl}?arenaTest=running`);
+  await expect(arenaInput).toBeEnabled();
+  await arenaInput.focus();
+  await arenaInput.blur();
+  await arenaInput.fill(targetText);
+  await expect.poll(() => page.evaluate(() => window.__arenaFakeConnection.invocations
+    .find((invocation) => invocation.target === "Finish")?.args[3])).toBe(1);
 });
