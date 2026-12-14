@@ -12,6 +12,10 @@ nicht. Im einfachen Standardbetrieb läuft die ASP.NET-Core-Anwendung in einem
 Container und speichert ihre SQLite-Daten unter `/data`. Der optionale
 Scale-Modus trennt Rollen und nutzt PostgreSQL sowie Redis.
 
+**English** · A self-hosted German typing trainer with team challenges and
+real-time races. Users sign in through Active Directory or LDAP. The default deployment uses SQLite,
+with a separate scale mode. [llms.txt](llms.txt)
+
 ## Admin-Schnellroute
 
 Wähle zuerst die Betriebsart:

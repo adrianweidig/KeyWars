@@ -109,7 +109,6 @@ export function attachArenaPages() {
     let disposed = false;
     let persistenceState = normalizePersistenceState(root.dataset.persistenceState) || "Inactive";
     let restoreInputFocusAfterReconnect = false;
-    let ignoreNextInputBlur = false;
 
     const clearConnectionError = () => {
       document.querySelector("[data-arena-error]")?.remove();
@@ -121,16 +120,7 @@ export function attachArenaPages() {
         return;
       }
 
-      if (disabled && !input.disabled && document.activeElement === input) {
-        ignoreNextInputBlur = true;
-      }
-
       input.disabled = disabled;
-      if (ignoreNextInputBlur) {
-        window.queueMicrotask(() => {
-          ignoreNextInputBlur = false;
-        });
-      }
     };
 
     const renderTarget = () => {
@@ -1337,12 +1327,10 @@ export function attachArenaPages() {
       }
     });
     input?.addEventListener("blur", () => {
-      if (ignoreNextInputBlur) {
-        ignoreNextInputBlur = false;
-        return;
+      // Browsers can defer blur until after the microtask that disabled the field.
+      if (!input.disabled) {
+        focusLosses += 1;
       }
-
-      focusLosses += 1;
     });
     input?.addEventListener("paste", (event) => event.preventDefault());
     input?.addEventListener("drop", (event) => event.preventDefault());

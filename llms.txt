@@ -1,0 +1,21 @@
+# KeyWars — selbst gehosteter Tipptrainer
+
+> Tipptraining auf Deutsch mit Team-Challenges, Live-Rennen und Active Directory oder LDAP. Selbst gehostet mit ASP.NET Core, SignalR, SQLite und Docker.
+
+A self-hosted German typing trainer with team challenges and real-time races. Users sign in through Active Directory or LDAP. The default deployment uses SQLite, with a separate scale mode.
+
+## Einstieg
+
+- [Projektübersicht](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/README.md)
+- [Erste Schritte für Spielende](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/docs/user-guide.md)
+- [Messung von Tempo und Genauigkeit](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/docs/typing-metrics.md)
+- [Live-Rennen](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/docs/live-arena.md)
+- [Anmeldung](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/docs/ldap.md)
+- [Offline-Installation](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/docs/airgap-install.md)
+- [Architektur](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/docs/architecture.md)
+- [Datenschutz](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/docs/privacy.md)
+
+## Projekthinweise
+
+- [Sicherheitshinweise](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/SECURITY.md)
+- [Lizenz](https://raw.githubusercontent.com/adrianweidig/KeyWars/master/LICENSE)
