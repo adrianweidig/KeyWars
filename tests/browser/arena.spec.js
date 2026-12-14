@@ -658,13 +658,11 @@ test("Sprint-Ergebnis trennt Zeitablauf vom fehlerfreien Ziel und erklärt die W
   await expect(card.locator(".metric-note")).toContainText("Konsistenz aus 42 abgeschlossenen Wortzeiten");
   await page.locator("[data-theme-toggle]:visible").first().click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  const lightResultColors = await card.evaluate((element) => ({
-    detail: getComputedStyle(element.querySelector(".finish-summary > p")).color,
-    body: getComputedStyle(document.body).color,
-    scoreBackground: getComputedStyle(element.querySelector(".finish-score")).backgroundColor
-  }));
-  expect(lightResultColors.detail).toBe(lightResultColors.body);
-  expect(lightResultColors.scoreBackground).toBe("rgba(255, 255, 255, 0.76)");
+  await expect(card.locator(".finish-score")).toHaveCSS("background-color", "rgba(255, 255, 255, 0.76)");
+  await expect.poll(() => card.evaluate((element) => {
+    const detail = getComputedStyle(element.querySelector(".finish-summary > p")).color;
+    return detail === getComputedStyle(document.body).color;
+  })).toBe(true);
   await expectNoHorizontalOverflow(page);
 });
 
